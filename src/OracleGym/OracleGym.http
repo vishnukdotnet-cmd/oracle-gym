@@ -1,0 +1,118 @@
+@host = http://localhost:5290
+
+### సమస్య: 2, 3, 5 ids
+GET {{host}}/api/orders/issue?ids=1,2
+###
+GET {{host}}/api/orders/issue?ids=1,2,3
+###
+GET {{host}}/api/orders/issue?ids=1,2,3,4,5
+
+### Fix: అవే ids
+GET {{host}}/api/orders/fixed?ids=1,2
+###
+GET {{host}}/api/orders/fixed?ids=1,2,3
+###
+GET {{host}}/api/orders/fixed?ids=1,2,3,4,5
+
+### రుజువు: Oracle లో ఎన్ని SQLs తయారయ్యాయి
+GET {{host}}/api/sql-cache
+
+### ---- Challenge 2: Full table scan ----
+
+### సమస్య: index లేదు
+GET {{host}}/api/scan/issue?customer=Customer%20123
+
+### Fix: index ఉంది
+GET {{host}}/api/scan/fixed?customer=Customer%20123
+
+### రుజువు: plan, blocks, సమయం
+GET {{host}}/api/scan/proof
+
+### ---- Challenge 3: Function on column ----
+
+GET {{host}}/api/date/issue?day=2026-03-15
+
+###
+GET {{host}}/api/date/fixed?day=2026-03-15
+
+###
+GET {{host}}/api/date/proof
+
+### ---- Challenge 4: Implicit conversion ----
+
+GET {{host}}/api/phone/issue?phone=5000000123
+
+###
+GET {{host}}/api/phone/fixed?phone=5000000123
+
+###
+GET {{host}}/api/phone/proof
+
+### ---- Challenge 5: N+1 queries ----
+
+GET {{host}}/api/items/issue?customer=Customer%20123
+
+###
+GET {{host}}/api/items/fixed?customer=Customer%20123
+
+###
+GET {{host}}/api/items/proof
+
+### ---- Challenge 6: Deep OFFSET paging ----
+
+GET {{host}}/api/page/issue?page=1
+
+###
+GET {{host}}/api/page/issue?page=20000
+
+###
+GET {{host}}/api/page/fixed?lastId=399980
+
+###
+GET {{host}}/api/page/proof
+
+### ---- Challenge 7: Row-by-row DML ----
+
+GET {{host}}/api/dml/issue
+
+###
+GET {{host}}/api/dml/fixed
+
+###
+GET {{host}}/api/dml/bulk
+
+###
+GET {{host}}/api/dml/proof
+
+### ---- Challenge 8: Foreign key కి index లేదు ----
+
+GET {{host}}/api/fk/issue
+
+###
+GET {{host}}/api/fk/fixed
+
+###
+GET {{host}}/api/fk/proof
+
+### ---- Challenge 9: పాత statistics ----
+
+GET {{host}}/api/stats/issue
+
+###
+GET {{host}}/api/stats/fixed
+
+###
+GET {{host}}/api/stats/proof
+
+### ---- Challenge 10: Unstable bind plan ----
+
+GET {{host}}/api/bind/issue?first=CLOSED
+
+###
+GET {{host}}/api/bind/fixed?first=CLOSED
+
+###
+GET {{host}}/api/bind/issue?first=OPEN
+
+###
+GET {{host}}/api/bind/fixed?first=OPEN

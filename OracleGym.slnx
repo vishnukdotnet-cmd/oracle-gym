@@ -1,0 +1,27 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OracleGym/OracleGym.csproj" />
+  </Folder>
+  <Folder Name="/db/">
+    <File Path="db/01-in-list.sql" />
+    <File Path="db/02-full-table-scan.sql" />
+    <File Path="db/03-function-on-column.sql" />
+    <File Path="db/04-implicit-conversion.sql" />
+    <File Path="db/05-n-plus-1.sql" />
+    <File Path="db/07-row-by-row-dml.sql" />
+    <File Path="db/08-foreign-key-index.sql" />
+    <File Path="db/09-stale-statistics.sql" />
+    <File Path="db/10-unstable-bind-plan.sql" />
+  </Folder>
+  <Folder Name="/docs/">
+    <File Path="docs/question-lists.md" />
+  </Folder>
+  <Folder Name="/solution items/">
+    <File Path=".editorconfig" />
+    <File Path=".env.example" />
+    <File Path=".gitignore" />
+    <File Path="CLAUDE.md" />
+    <File Path="compose.yaml" />
+    <File Path="README.md" />
+  </Folder>
+</Solution>

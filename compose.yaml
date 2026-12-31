@@ -1,0 +1,33 @@
+name: oracle-gym
+
+services:
+  oracle:
+    image: gvenzl/oracle-free:slim
+    environment:
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD}
+      APP_USER: demo
+      APP_USER_PASSWORD: ${DEMO_PASSWORD}
+    ports:
+      - "127.0.0.1:1521:1521"
+    volumes:
+      - ./db:/container-entrypoint-initdb.d:ro
+      - oracle-data:/opt/oracle/oradata
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 60
+
+  api:
+    build: ./src/OracleGym
+    environment:
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ConnectionStrings__Oracle: User Id=demo;Password=${DEMO_PASSWORD};Data Source=oracle:1521/FREEPDB1
+    ports:
+      - "127.0.0.1:5290:8080"
+    depends_on:
+      oracle:
+        condition: service_healthy
+
+volumes:
+  oracle-data:

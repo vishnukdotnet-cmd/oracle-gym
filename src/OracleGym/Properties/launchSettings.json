@@ -1,0 +1,13 @@
+{
+  "profiles": {
+    "OracleGym": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "api/sql-cache",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "http://localhost:5290"
+    }
+  }
+}
